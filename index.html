@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030b16">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>J.A.R.V.I.S. — Personal Interface</title>
+<style>
+:root{--cyan:#55d9ff;--blue:#168dff;--green:#52ffc0;--bg:#030b16;--panel:rgba(3,24,43,.78)}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% 45%,#0b3150 0%,#041321 48%,#01050c 100%);color:#d9f6ff;font:15px/1.45 Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:18px;overflow-x:hidden}
+.dashboard{width:min(1180px,100%);min-height:680px;border:1px solid #1c9bda;border-radius:22px;padding:20px;background:linear-gradient(135deg,rgba(5,23,40,.94),rgba(1,9,19,.94));box-shadow:0 0 38px #0877b755,inset 0 0 30px #0877b722;position:relative;overflow:hidden}
+.dashboard:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 49%,#32caff0a 50%,transparent 51%);background-size:100% 5px;pointer-events:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #1b6083;padding:2px 2px 14px}
+.brand{font-size:clamp(22px,4vw,34px);letter-spacing:5px;color:var(--cyan);text-shadow:0 0 18px #1baeff;font-weight:700}.sub{font-size:10px;letter-spacing:2px;color:#7daec4}
+.status{color:var(--green);border:1px solid #2bbd91;padding:6px 12px;border-radius:30px;font-size:11px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:14px;margin-top:16px}
+.panel{background:var(--panel);border:1px solid #17648c;border-radius:14px;padding:14px;box-shadow:inset 0 0 20px #0786bd10;min-width:0}
+h2{font-size:11px;letter-spacing:2px;color:#69cfff;margin:0 0 13px;font-weight:600}
+.line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #17415a;font-size:12px}.ok{color:var(--green)}
+.core{display:grid;place-items:center;min-height:270px;position:relative}
+.orb{width:190px;height:190px;border:2px solid #4bd5ff;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 25px #00aaff88,inset 0 0 28px #00aaff55;animation:pulse 3s ease-in-out infinite}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid #39bfff;border-radius:50%;inset:-17px;transform:rotateX(68deg);box-shadow:0 0 12px #168dff}.orb:after{inset:-31px;transform:rotateY(68deg)}
+.arc{width:75px;height:75px;border:8px double #8aeaff;border-radius:50%;box-shadow:0 0 25px #24baff,inset 0 0 18px #24baff;display:grid;place-items:center;color:white;font-size:20px;font-weight:bold}
+@keyframes pulse{50%{transform:scale(1.035);filter:brightness(1.35)}}
+.corelabel{position:absolute;bottom:5px;text-align:center;color:#75cfff;font-size:10px;letter-spacing:3px}
+.command{margin-top:14px;display:flex;gap:8px}.command input{flex:1;min-width:0;background:#061a2b;border:1px solid #1b80b0;border-radius:8px;padding:12px;color:white;outline:none}.btn{background:linear-gradient(135deg,#07527a,#06304d);color:#dffaff;border:1px solid #36bff5;border-radius:8px;padding:10px 13px;cursor:pointer;font-weight:600}.btn:hover{filter:brightness(1.35);box-shadow:0 0 14px #16aaff66}.btn:active{transform:scale(.98)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{min-height:44px}
+.readout{font-size:12px;color:#9bc8dc;min-height:72px;white-space:pre-wrap}.meter{height:6px;background:#12364c;border-radius:8px;overflow:hidden;margin:7px 0 12px}.meter span{display:block;height:100%;background:linear-gradient(90deg,#0878c8,#5ce6ff);width:42%;box-shadow:0 0 8px #39cfff}
+.clock{font-size:25px;color:#8de6ff;letter-spacing:2px}.small{font-size:10px;color:#76a9bf;letter-spacing:1px}
+footer{margin-top:14px;text-align:center;color:#4c8ba8;font-size:10px;letter-spacing:2px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.centerpanel{grid-column:1/-1;grid-row:1}.dashboard{min-height:0}.core{min-height:220px}.orb{width:145px;height:145px}.arc{width:60px;height:60px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.centerpanel{grid-column:auto}.actions{grid-template-columns:1fr 1fr}header{align-items:flex-start}.brand{letter-spacing:3px}}
+</style>
+</head>
+<body>
+<main class="dashboard">
+<header><div><div class="brand">J.A.R.V.I.S.</div><div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM</div></div><div class="status">● SYSTEM ONLINE</div></header>
+<section class="grid">
+<div class="panel">
+<h2>SYSTEM DIAGNOSTICS</h2>
+<div class="line"><span>CORE</span><b class="ok">ONLINE</b></div>
+<div class="line"><span>AI INTERFACE</span><b class="ok">READY</b></div>
+<div class="line"><span>VOICE MODULE</span><b id="voiceState" class="ok">STANDBY</b></div>
+<div class="line"><span>SECURITY</span><b class="ok">SIMULATED</b></div>
+<div style="margin-top:18px" class="small">LOCAL TIME</div><div class="clock" id="clock">--:--:--</div><div class="small" id="date"></div>
+</div>
+<div class="panel centerpanel">
+<h2>HOLOGRAPHIC CORE</h2>
+<div class="core"><div class="orb"><div class="arc">J</div></div><div class="corelabel">ARC INTERFACE // ACTIVE</div></div>
+<div class="small">ASSISTANT RESPONSE</div><div class="readout" id="response">Good day, Sir. All interface systems are ready. How may I assist you?</div>
+<div class="command"><input id="command" placeholder="Enter a command, Sir..." aria-label="Command"><button class="btn" id="send">SEND</button></div>
+</div>
+<div class="panel">
+<h2>QUICK COMMANDS</h2>
+<div class="actions">
+<button class="btn" data-cmd="Give me a system status report.">STATUS</button>
+<button class="btn" data-cmd="Start project planning mode.">PROJECTS</button>
+<button class="btn" data-cmd="Open research mode.">RESEARCH</button>
+<button class="btn" data-cmd="Tell me a focus tip.">FOCUS</button>
+<button class="btn" id="listen">🎙 VOICE</button>
+<button class="btn" id="speak">🔊 REPEAT</button>
+</div>
+<div style="margin-top:18px"><h2>SIMULATED PERFORMANCE</h2><div class="line"><span>PROCESSOR</span><b>18%</b></div><div class="meter"><span style="width:18%"></span></div><div class="line"><span>MEMORY</span><b>42%</b></div><div class="meter"><span style="width:42%"></span></div></div>
+</div>
+</section>
+<div class="panel" style="margin-top:14px"><h2>MISSION LOG</h2><div class="readout" id="log">[READY] JARVIS interface initialised.\n[INFO] Voice input depends on browser support and microphone permission.\n[NOTE] System readings are visual simulations, not device diagnostics.</div></div>
+<footer>PERSONAL ASSISTANT INTERFACE · FICTIONAL HUD · NO DEVICE CONTROL</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let lastReply="Good day, Sir. All interface systems are ready. How may I assist you?";
+function log(msg){$("log").textContent=`[${new Date().toLocaleTimeString()}] ${msg}\n`+$("log").textContent.slice(0,850)}
+function respond(command){
+ const c=command.toLowerCase(); let reply;
+ if(c.includes("status")) reply="System report, Sir. The JARVIS interface is online. Voice controls are standing by. All displayed performance readings are simulated.";
+ else if(c.includes("project")) reply="Project mode ready, Sir. Tell me the project name and objective, and I can help break it into manageable steps.";
+ else if(c.includes("research")) reply="Research mode ready, Sir. State the subject you would like investigated and I can help organise the findings.";
+ else if(c.includes("focus")) reply="Focus protocol: choose one small task, remove distractions, and work on it for ten minutes. One objective at a time, Sir.";
+ else if(c.includes("hello")||c.includes("hi")) reply="Good day, Sir. JARVIS is at your service.";
+ else if(c.includes("time")) reply="The current local time is "+new Date().toLocaleTimeString()+", Sir.";
+ else reply="Command received, Sir. I can help plan projects, explain topics, organise ideas, and prepare research. Tell me what you would like to accomplish.";
+ lastReply=reply;$("response").textContent=reply;log("COMMAND: "+command);speak(reply);
+}
+function speak(text){if("speechSynthesis"in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.rate=.94;u.pitch=.88;speechSynthesis.speak(u)}}
+$("send").onclick=()=>{let v=$("command").value.trim();if(v){respond(v);$("command").value=""}};
+$("command").addEventListener("keydown",e=>{if(e.key==="Enter")$("send").click()});
+document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>respond(b.dataset.cmd));
+$("speak").onclick=()=>speak(lastReply);
+$("listen").onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("response").textContent="Voice recognition is not supported in this browser. You can still type commands, Sir.";log("Voice recognition unavailable in this browser.");return}
+ const r=new SR();r.lang="en-US";r.interimResults=false;$("voiceState").textContent="LISTENING";$("response").textContent="Listening for your command, Sir...";
+ r.onresult=e=>respond(e.results[0][0].transcript);
+ r.onerror=()=>{$("response").textContent="I could not access voice input. Check microphone permission, Sir.";log("Voice input error.")};
+ r.onend=()=>{$("voiceState").textContent="STANDBY"};
+ r.start();
+};
+function tick(){const d=new Date();$("clock").textContent=d.toLocaleTimeString();$("date").textContent=d.toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"})}
+tick();setInterval(tick,1000);
+</script>
+<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));</script>
+</body></html>
