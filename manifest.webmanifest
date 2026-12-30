@@ -1,16 +1,25 @@
 {
-  "id": "./",
-  "name": "J.A.R.V.I.S. Personal Interface",
+  "name": "JARVIS Personal AI",
   "short_name": "JARVIS",
-  "description": "A JARVIS-inspired personal assistant dashboard.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#030b16",
-  "theme_color": "#030b16",
+  "background_color": "#030914",
+  "theme_color": "#030914",
+  "description": "Futuristic personal AI assistant interface",
   "icons": [
-    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+    {
+      "src": "./icons/jarvis-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/jarvis-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
